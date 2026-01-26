@@ -3,6 +3,14 @@ import { describe, expect, test } from "vitest";
 
 describe.each([
   {
+    input: "",
+    expected: [],
+  },
+  {
+    input: "one two",
+    expected: ["one", "two"],
+  },
+  {
     input: "  hello  world  ",
     expected: ["hello", "world"],
   },
