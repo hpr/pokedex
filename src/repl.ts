@@ -1,0 +1,1 @@
+export const cleanInput = (s: string): string[] => s.toLowerCase().trim().split(' ').filter(x => x);
