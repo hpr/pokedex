@@ -1,4 +1,4 @@
-export const commandHelp = (state) => {
+export const commandHelp = async (state) => {
     console.log("Welcome to the Pokedex!");
     console.log("Usage:\n");
     for (const key in state.commands)

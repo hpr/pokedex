@@ -1,5 +1,6 @@
 import { commandExit } from "./command_exit.js";
 import { commandHelp } from "./command_help.js";
+import { commandMap, commandMapb } from "./command_map.js";
 export function getCommands() {
     return {
         exit: {
@@ -11,7 +12,16 @@ export function getCommands() {
             name: "help",
             description: "Get help",
             callback: commandHelp,
-        }
-        // can add more commands here
+        },
+        map: {
+            name: "map",
+            description: `Display location areas one page at a time, run to see the next page`,
+            callback: commandMap,
+        },
+        mapb: {
+            name: "mapb",
+            description: `Display location areas one page at a time, run to see the previous page`,
+            callback: commandMapb,
+        },
     };
 }
