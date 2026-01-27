@@ -1,14 +1,27 @@
+import { Cache } from "./pokecache.js";
+
+const REAP_INTERVAL = 1000 * 60 * 60;
 export class PokeAPI {
   private static readonly baseURL = "https://pokeapi.co/api/v2";
-
-  constructor() { }
+  private locationsCache = new Cache<ShallowLocations>(REAP_INTERVAL);
+  private locationCache = new Cache<Location>(REAP_INTERVAL);
 
   async fetchLocations(pageURL?: string): Promise<ShallowLocations> {
-    return await (await fetch(pageURL ?? `${PokeAPI.baseURL}/location-area`)).json();
+    const url = pageURL ?? `${PokeAPI.baseURL}/location-area`;
+    const cached = this.locationsCache.get(url);
+    if (cached) return cached;
+    const val = await (await fetch(url)).json();
+    this.locationsCache.add(url, val);
+    return val;
   }
 
   async fetchLocation(locationName: string): Promise<Location> {
-    return await (await fetch(`${PokeAPI.baseURL}/location-area/${locationName}`)).json();
+    const url = `${PokeAPI.baseURL}/location-area/${locationName}`;
+    const cached = this.locationCache.get(url);
+    if (cached) return cached;
+    const val = await (await fetch(url)).json();
+    this.locationCache.add(url, val);
+    return val;
   }
 }
 
