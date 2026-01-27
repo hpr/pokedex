@@ -1,4 +1,5 @@
 import { commandExit } from "./command_exit.js";
+import { commandExplore } from "./command_explore.js";
 import { commandHelp } from "./command_help.js";
 import { commandMap, commandMapb } from "./command_map.js";
 import type { CLICommand } from "./state.js";
@@ -17,13 +18,18 @@ export function getCommands(): Record<string, CLICommand> {
     },
     map: {
       name: "map",
-      description: `Display location areas one page at a time, run to see the next page`,
+      description: "Display location areas one page at a time, run to see the next page",
       callback: commandMap,
     },
     mapb: {
       name: "mapb",
-      description: `Display location areas one page at a time, run to see the previous page`,
+      description: "Display location areas one page at a time, run to see the previous page",
       callback: commandMapb,
     },
+    explore: {
+      name: "explore",
+      description: "List the Pokemon in an area",
+      callback: commandExplore,
+    }
   };
 }

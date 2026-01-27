@@ -8,10 +8,10 @@ export const startREPL = () => {
         const words = cleanInput(line);
         if (!words.length)
             return rl.prompt();
-        const cmd = words[0];
+        const [cmd, ...args] = words;
         if (commands[cmd]) {
             try {
-                await commands[cmd].callback(state);
+                await commands[cmd].callback(state, ...args);
             }
             catch (e) {
                 console.error(e);
