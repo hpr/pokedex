@@ -5,6 +5,11 @@ export const commandCatch = async (state: State, name: string) => {
   const poke = await state.pokeApi.fetchPokemon(name);
   const chance = Math.max(Math.min(0.01, .99 - (49 / 28600) * (poke.base_experience - 36)), .99);
   const caught = Math.random() < chance;
-  console.log(`${name} ${caught ? "was caught" : "escaped"}!`);
-  if (caught) state.pokedex[name] = poke;
+  if (!caught) {
+    console.log(`${name} escaped!`);
+    return;
+  }
+  console.log(`${name} was caught!`);
+  state.pokedex[name] = poke;
+  console.log("You may now inspect it with the inspect command.");
 }
